@@ -37,8 +37,10 @@ eval "$(starship init bash)"
 eval "$(uv generate-shell-completion bash)"
 eval "$(uvx --generate-shell-completion bash)"
 
-# homebrew
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# homebrew (only where it's installed)
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
 
 # lsd (after brew shellenv so PATH is populated; falls back to plain ls if absent)
 if command -v lsd &>/dev/null; then
