@@ -3,8 +3,7 @@ format = """$hostname$directory$git_branch\n$character"""
 # Only over SSH: the local prompt is unchanged, a remote one names its host.
 [hostname]
 ssh_only = true
-ssh_symbol = "⇄ "
-format = "[$ssh_symbol$hostname]($style) "
+format = "[$hostname]($style) "
 style = "bold yellow"
 
 [directory]
