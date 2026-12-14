@@ -1,4 +1,4 @@
-format = """${env_var.PROMPT_LABEL}$hostname$directory$git_branch\n$character"""
+format = """$hostname$directory$git_branch\n$character"""
 
 # Only over SSH: the local prompt is unchanged, a remote one names its host.
 [hostname]
@@ -6,12 +6,6 @@ ssh_only = true
 ssh_symbol = "⇄ "
 format = "[$ssh_symbol$hostname]($style) "
 style = "bold yellow"
-
-# A loud per-machine label: set PROMPT_LABEL in that machine's ~/.bashrc.d/,
-# e.g. echo 'export PROMPT_LABEL=MJ-JUMP' > ~/.bashrc.d/prompt.sh
-[env_var.PROMPT_LABEL]
-format = "[ $env_value ]($style) "
-style = "bold white bg:red"
 
 [directory]
 truncation_length = 100
